@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: gateway
+
+  cloud:
+    discovery:
+      enabled: false
+    loadbalancer:
+      retry:
+        enabled: false
+
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: wms-backend
+              # uri: http://localhost:8080
+              uri: http://host.docker.internal:8080
+              predicates:
+                - Path=/api/**
+              filters:
+                - StripPrefix=1
+                - PrefixPath=/api/v1
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9093}
+    # Should be kafka:9093 for docker
+    # Should be localhost:9092 for localhost
+
+server:
+  port: 7070
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+#logging:
+#  level:
+#    org.springframework.cloud.gateway: DEBUG
+#    reactor.netty.http.client: DEBUG
