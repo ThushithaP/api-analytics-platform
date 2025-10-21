@@ -10,55 +10,8 @@
 
 ![Dashboard Preview](docs/images/dashboard-preview.png)
 
----
-
-## 🏗️ Architecture Overview
-
-┌─────────────┐
-│ Dashboard │ React + TypeScript + TailwindCSS
-│ (Port 80) │ Real-time metrics visualization
-└──────┬──────┘
-│ HTTP (Nginx Proxy)
-↓
-┌─────────────┐
-│ Analytics │ FastAPI + Redis Cache
-│ API │ Aggregation & caching layer
-│ (Port 8000) │
-└──────┬──────┘
-│ Flux Queries
-↓
-┌─────────────┐ ┌──────────────┐
-│ InfluxDB │←───│ Kafka │
-│ (Port 8086) │ │ Consumer │
-│ Time-Series │ └──────┬───────┘
-└─────────────┘ │ Async Processing
-↓
-┌────────────────┐
-│ Kafka │
-│ (Port 9093) │
-└────────┬───────┘
-│ Message Queue
-↓
-┌────────────────┐
-│ API Gateway │ Spring Boot
-│ (Port 7070) │ Request interception
-└────────┬───────┘
-│
-↓
-┌────────────────┐
-│ External API │
-└────────────────┘
-
-
----
 
 ## 🚀 Quick Start
-
-### 🧩 Prerequisites
-
-- Docker & Docker Compose
-- Minimum 8GB RAM
-- 10GB free disk space
 
 ### ⚙️ Installation
 
@@ -284,11 +237,6 @@ InfluxDB
 React
 
 TailwindCSS
-
-📧 Contact
-
-Your Name
-📩 your.thushithasenarath@gmail.com
 
 
 Project Link: https://github.com/ThushithaP/api-analytics-platform
